@@ -6,6 +6,8 @@ Search for an ear tag to see which cage a mouse is in, who looks after it and wh
 
 LazyMice-Manager 2.1.0 is a self-hosted mouse colony manager based on **[Achuan-2/labmice-manager](https://github.com/Achuan-2/labmice-manager)**. Thanks to the original author and contributors. The project keeps the [GNU AGPL v3 license](LICENSE). The interface and workbook headers are in Chinese. This guide includes the exact labels to look for.
 
+**Docker is optional.** After extracting the ZIP, follow the [one-time setup for Windows or Mac](#local), or choose [Docker deployment](#install). [Project credits](#credits)
+
 ![Six mice selected across two strains. The lower toolbar includes direct genotyping and batch status changes](docs/images/mice.png)
 
 *All screenshots use fictional records and simulated images. The green 鼠尾鉴定 button in the bottom bar opens the board for the six selected mice.*
@@ -13,13 +15,13 @@ LazyMice-Manager 2.1.0 is a self-hosted mouse colony manager based on **[Achuan-
 | What would you like to do? | Start here |
 | --- | --- |
 | Look around | [Everyday tasks](#features) · [Review a gel](#board) |
-| Run it on a computer | [Windows or Mac](#install) · [Use an iPhone or iPad](#mobile) |
+| Run it on a computer | [Local setup without Docker](#local) · [Docker](#install) · [Use an iPhone or iPad](#mobile) |
 | Try importing four mice | [Practice walkthrough](#practice) |
 | Remove demo data | [Return to an empty database](#cleanup) |
 | Bring your own spreadsheet | [What the importer recognizes](#recognition) · [Fill each sheet](#excel) · [Check the results](#verify) |
 | Troubleshoot or back up | [Common problems](#help) · [Backups](#backup) · [Detailed user and developer guide](docs/guide.en.md) |
 
-> **Use a separate folder for practice.** The standard workbook initializes an empty database once. In Docker the demo button writes persistent records. Use a fresh folder and the blank template when you are ready to enter real data. If you already have a live installation, start with [backups](#backup).
+> **Use a separate folder for practice.** The standard workbook initializes an empty database once. The demo button writes persistent records in both local live mode and Docker. Use a fresh folder and the blank template when you are ready to enter real data. If you already have a live installation, start with [backups](#backup).
 
 <a id="features"></a>
 ## Everyday tasks
@@ -40,10 +42,70 @@ LazyMice-Manager 2.1.0 is a self-hosted mouse colony manager based on **[Achuan-
 
 *The full demo contains 12 cages. Eleven are in 饲养区, the room shown here. Switch to 观察区 for the other cage.*
 
+<a id="local"></a>
+## Run locally on Windows or Mac without Docker
+
+**The ZIP needs a one-time setup.** It contains the launcher scripts. You install the dependencies and build the web interface on your computer. After setup, double-click a launcher on Windows or run one terminal command on Mac. If your lab has already given you a URL and an account, sign in through your browser.
+
+### 1. Download, extract and open a command window
+
+1. [Download the project ZIP](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip). Right-click and choose **Extract All** on Windows or double-click the archive on Mac. Open the extracted folder until you see `launch.py`, `backend`, `frontend` and `scripts` together.
+2. Choose a permanent, writable local location outside cloud sync before setup. Live records will be stored in the project's `data` folder. To rehearse an Excel import, extract separate practice and live copies. Set up each copy independently.
+3. Install **Python 3.13, uv and Node.js 22.16 or a compatible newer 22.x release with npm**. Python runs the server. The uv tool prepares the Python environment. Node.js and npm build the web interface. Open a new command window after installing them.
+4. **Windows** — Open the folder containing `launch.py` in File Explorer. Type `powershell` in the address bar and press Enter. **Mac** — Press `Command + Space` and open Terminal. Type `cd` followed by a space, drag the folder containing `launch.py` from Finder into Terminal and press Return.
+
+### 2. Prepare each fresh copy once
+
+Use only the block for your operating system. **Run one line at a time and wait for it to finish.** The initial downloads need internet access. The first three commands should print version numbers. If a command is missing, check the corresponding installation and reopen the terminal before continuing.
+
+**Windows PowerShell**
+
+```powershell
+uv --version
+node --version
+npm.cmd --version
+uv sync --project backend --frozen --no-dev --no-install-project
+.\backend\.venv\Scripts\python.exe -I -B -S -X utf8 scripts/build_source.py
+Set-Location -LiteralPath .\frontend
+npm.cmd ci --no-audit --no-fund
+npm.cmd run build
+Set-Location -LiteralPath ..
+```
+
+**Mac Terminal**
+
+```sh
+uv --version
+node --version
+npm --version
+uv sync --project backend --frozen --no-dev --no-install-project
+backend/.venv/bin/python -I -B -S -X utf8 scripts/build_source.py
+cd frontend
+npm ci --no-audit --no-fund
+npm run build
+cd ..
+```
+
+Check that `frontend/dist/index.html` exists. **Leave the HTML file closed** and start the server below. The local launcher does not need Docker's `.env` file.
+
+### 3. Choose how to start
+
+| Goal | Windows file to double-click | Mac command from the folder containing `launch.py` | Open in your browser |
+| --- | --- | --- | --- |
+| Explore 36 preloaded demo mice | `启动演示.cmd` | `backend/.venv/bin/python -I -B -X utf8 launch.py demo` | [Temporary demo on 18761](http://127.0.0.1:18761) |
+| Start empty and keep your records | `启动正式版.cmd` | `backend/.venv/bin/python -I -B -X utf8 launch.py live` | [Local live database on 18762](http://127.0.0.1:18762) |
+
+- **Explore the demo.** Sign in as `admin` with the random password printed in the launcher window. Pressing `Ctrl+C` to exit normally removes your changes. Keep real records out of demo mode.
+- **Practice importing.** Start **live mode in a separate practice folder** to get an empty database for the [four-mouse exercise](#practice). This practice data persists. Stop the service and follow [cleanup](#cleanup) when finished. The temporary demo is already populated and cannot accept a first import.
+- **Keep real data.** Run live mode in the live folder. On first launch enter the administrator password twice at the prompt. You may not see characters as you type. Use 8–128 characters and avoid the rejected value `admin123`. Sign in as `admin` with this password on future visits.
+- **Stop and reopen.** Keep the launcher window open while you work. Press `Ctrl+C` there to stop the server. Next time repeat step 3 only. Run one service per data directory. [Back up all of `data`](#backup) before updating or removing the project folder.
+
+If setup fails, see [common problems](#help). Once the local service is running, go straight to the [import walkthrough](#practice) or the [gel board](#board). You can skip the Docker section.
+
 <a id="install"></a>
 ## Install with Docker
 
-If your lab already gave you a URL and an account, sign in there and skip to [the walkthrough](#practice). Only the person hosting the system needs Docker. The build prepares the web interface, server and database dependencies for you.
+For this option, install Docker only on the host computer. The build prepares the web interface, server and database dependencies for you. If you followed the [local setup](#local), skip this section.
 
 ### 1. Get Docker Desktop and the project
 
@@ -335,7 +397,10 @@ Use a 1–8 letter prefix, the first number of a box of 100 (such as `1`, `101` 
 
 | Symptom | What to check |
 | --- | --- |
-| Docker command missing or engine unreachable | Open Docker Desktop, wait for it to start and reopen the command window. Look for Server in `docker version`. |
+| Missing local dependencies or launcher | Check for `launch.py` in the current folder and follow the [local setup](#local) there. If you moved the project, prepare the environment again in the new location. |
+| The local launcher reports 前端尚未构建 | Check that the frontend build finished successfully and `frontend/dist/index.html` exists, then restart the launcher. |
+| Local port already in use | Check for an existing launcher window or Docker service. Run only one service per data folder. |
+| Docker command missing or engine unreachable | Only the Docker option needs this command. Open Docker Desktop, wait for it to start and reopen the command window. Look for Server in `docker version`. |
 | Missing configuration or password | Check for `docker-compose.yml` and `.env` in the same folder. Look for an unwanted `.txt` extension and an empty `ADMIN_PASSWORD`. |
 | Page does not open | Run `docker compose ps` and `docker compose logs --tail=80`. For a port conflict, change `QIWULAB_PORT` and run `docker compose up -d` again. Update the URL too. Redact accounts, file paths and credentials before sharing logs. |
 | Export only | Sign in as an administrator to import. |
@@ -347,13 +412,19 @@ Use a 1–8 letter prefix, the first number of a box of 100 (such as `1`, `101` 
 <a id="backup"></a>
 ## Backups and upgrades
 
+- For local live mode, press `Ctrl+C` in the launcher window and wait for the server to stop. Copy the entire `data` folder next to `launch.py` to a safe separate location, then restart [local live mode](#local). Temporary demo changes stay out of this directory.
 - Docker mounts the project's `data` folder at `/app/data`. Ask everyone to pause data entry. Run `docker compose stop` and confirm the service has stopped. Copy the **whole folder** to a secure separate location. Resume with `docker compose start`.
 - Preserve `mouse-manager.db`, `accounts.db`, the hidden `.secret_key`, any SQLite sidecar files and the full `鼠尾鉴定` tree including originals, crops, source indexes and composites. Keep `.env` and the matching version separately and securely. Excel is for review. A business database export omits sign-in accounts, keys and images.
 - Keep the previous version and a complete pre-upgrade snapshot. Test the new version on a separate copy and check accounts, counts, historical batches and original images. Never run two services against the same directory. Older batches and drafts remain viewable. Drafts are not automatically converted to new boards.
 - [Build, test and maintenance guide](docs/guide.en.md#development) · [Changes and attribution](NOTICE.md) · [License text](LICENSE)
 
+<a id="credits"></a>
 ## Credits and license
 
-[QIWU425](https://github.com/QIWU425/LazyMice-Manager) maintains this independent derivative of [Achuan-2/labmice-manager](https://github.com/Achuan-2/labmice-manager). Changes include structured Excel onboarding, racks and litters, bulk updates, the manual gel board and image traceability. Original and third-party rights remain with their respective owners. See [NOTICE.md](NOTICE.md).
+- **Original project** · [Achuan-2/labmice-manager](https://github.com/Achuan-2/labmice-manager) and its contributors
+- **Project maintainer** · [QIWU425](https://github.com/QIWU425)
+- **AI co-author** · OpenAI Codex contributed to implementation, regression testing, bilingual documentation and examples.
+
+LazyMice-Manager is an independently maintained derivative. Changes include structured Excel onboarding, racks and litters, bulk updates, the manual gel board and image traceability. Original and third-party rights remain with their respective owners. See [NOTICE.md](NOTICE.md).
 
 The project uses the [GNU Affero General Public License v3](https://www.gnu.org/licenses/agpl-3.0.html). The sign-in page offers the license and corresponding source for the deployment. If you modify the software and provide it over a network, keep the source offer available to users and provide the corresponding source for the running version as required by the license.

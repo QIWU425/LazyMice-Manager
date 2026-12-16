@@ -6,6 +6,8 @@
 
 LazyMice-Manager 2.1.0 是一套可以部署在自己电脑或实验室服务器上的小鼠管理系统，界面使用中文。它基于 **[Achuan-2 的 labmice-manager](https://github.com/Achuan-2/labmice-manager)** 继续开发，沿用 [GNU AGPL 3.0](LICENSE)。感谢原作者和贡献者。
 
+**本机可以不用 Docker。** 下载 ZIP 后先按 [Windows 或 Mac 本机启动步骤](#local)准备一次。也可以选择 [Docker 部署](#install)。[项目署名](#credits)
+
 ![小鼠列表勾选了两个品系的六只小鼠，下方可直接进入鼠尾鉴定或批量设置状态](docs/images/mice.png)
 
 *截图使用虚构档案和模拟胶图。上图选中 6 只小鼠，底部的绿色「鼠尾鉴定」可以直接打开画板。*
@@ -13,13 +15,13 @@ LazyMice-Manager 2.1.0 是一套可以部署在自己电脑或实验室服务器
 | 你现在想做什么 | 从这里开始 |
 | --- | --- |
 | 先看看能解决什么问题 | [日常功能](#features) · [从胶图到归档](#board) |
-| 电脑上还没有系统 | [Windows 和 Mac 安装](#install) · [iPhone 和 iPad 访问](#mobile) |
+| 电脑上还没有系统 | [本机运行，无需 Docker](#local) · [Docker 部署](#install) · [iPhone 和 iPad 访问](#mobile) |
 | 拿几条假数据试一遍 | [第一次导入，带截图](#practice) |
 | 试完想删掉演示数据 | [清掉演示数据，换成空库](#cleanup) |
 | 已经有自己的 Excel | [先判断能否直接读](#recognition) · [逐张填写标准模板](#excel) · [导入后怎么检查](#verify) |
 | 报错、备份或升级 | [常见问题](#help) · [保护数据和胶图](#backup) · [完整操作与开发说明](docs/guide.zh-CN.md) |
 
-> **第一次建议用单独的练习文件夹。** 标准模板只能导入一次，目标必须是空库。Docker 中的「一键导入演示」会真的写入数据。准备正式建档时，请用另一个全新目录和空白模板。已有生产数据的用户请先看[备份说明](#backup)。
+> **第一次建议用单独的练习文件夹。** 标准模板只能导入一次，目标必须是空库。本机正式模式和 Docker 中的「一键导入演示」都会写入持久保存的数据。准备正式建档时，请用另一个全新目录和空白模板。已有生产数据的用户请先看[备份说明](#backup)。
 
 <a id="features"></a>
 ## 日常功能
@@ -40,10 +42,70 @@ LazyMice-Manager 2.1.0 是一套可以部署在自己电脑或实验室服务器
 
 *演示库有 12 个笼位。这张图的饲养区有 11 个，另外 1 个在观察区。*
 
-<a id="install"></a>
-## 第一次安装，用 Docker 启动
+<a id="local"></a>
+## 不用 Docker，在 Windows 或 Mac 上运行
 
-如果实验室已经给了你网址和账号，直接在浏览器登录，跳到[导入步骤](#practice)。只有负责搭建系统的人需要安装 Docker。它会按项目里的配置把前端、后端和依赖准备好，不需要另外安装 Python、Node.js 或数据库。
+**下载 ZIP 后要先做一次准备。** 源码包里有启动脚本，依赖和网页需要在本机生成。准备完成后，Windows 双击启动，Mac 在终端运行一行命令。若实验室已经提供网址和账号，直接用浏览器登录即可。
+
+### 1. 下载、解压、打开命令窗口
+
+1. [下载项目 ZIP](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip)。Windows 右键「全部解压缩」，Mac 双击解压。打开解压后的文件夹，直到能同时看见 `launch.py`、`backend`、`frontend` 和 `scripts`。
+2. 先选好长期保存项目的位置，再做下面的准备。正式数据会保存在该目录的 `data` 文件夹里。使用本机可写目录，避开云盘同步盘。若想先练习 Excel 导入，把练习版和正式版分别解压到两个独立目录，各自完成一次准备。
+3. 安装 **Python 3.13、uv 和 Node.js 22.16 或兼容的更新版 22.x（含 npm）**。Python 运行后台服务，uv 准备项目的 Python 环境，Node.js 和 npm 用来构建网页。安装完成后重新打开命令窗口。
+4. **Windows** 在含 `launch.py` 的文件夹中，点文件资源管理器顶部地址栏，输入 `powershell` 并回车。**Mac** 按 `⌘ + 空格`，搜索「终端」并打开，输入 `cd` 再加一个空格，把含 `launch.py` 的文件夹从 Finder 拖进终端，按回车。
+
+### 2. 每个新解压的文件夹只需准备一次
+
+只执行适合自己电脑的那一组。**一行一行执行，等上一行结束再继续。** 首次下载依赖需要联网。前三行应显示工具版本，若提示找不到命令，先检查对应工具是否装好并重新打开终端。
+
+**Windows PowerShell**
+
+```powershell
+uv --version
+node --version
+npm.cmd --version
+uv sync --project backend --frozen --no-dev --no-install-project
+.\backend\.venv\Scripts\python.exe -I -B -S -X utf8 scripts/build_source.py
+Set-Location -LiteralPath .\frontend
+npm.cmd ci --no-audit --no-fund
+npm.cmd run build
+Set-Location -LiteralPath ..
+```
+
+**Mac 终端**
+
+```sh
+uv --version
+node --version
+npm --version
+uv sync --project backend --frozen --no-dev --no-install-project
+backend/.venv/bin/python -I -B -S -X utf8 scripts/build_source.py
+cd frontend
+npm ci --no-audit --no-fund
+npm run build
+cd ..
+```
+
+完成后应能找到 `frontend/dist/index.html`。请按下一步启动服务，**不要双击 HTML 文件**。本机启动器不需要 Docker 的 `.env` 文件。
+
+### 3. 选一种启动方式
+
+| 你想做什么 | Windows 双击 | Mac 在含 `launch.py` 的目录运行 | 浏览器访问 |
+| --- | --- | --- | --- |
+| 先看已填好的 36 只演示鼠 | `启动演示.cmd` | `backend/.venv/bin/python -I -B -X utf8 launch.py demo` | [临时演示 18761](http://127.0.0.1:18761) |
+| 从空库开始，保存自己的数据 | `启动正式版.cmd` | `backend/.venv/bin/python -I -B -X utf8 launch.py live` | [本机正式库 18762](http://127.0.0.1:18762) |
+
+- **看演示**时，用启动窗口里显示的 `admin` 和本次随机密码登录。按 `Ctrl+C` 正常停止后，本次修改会清掉。请勿在演示里录入真实数据。
+- **练习导入**时，在单独的练习目录运行**正式模式**。这样得到的是空库，可以按[四只小鼠练习](#practice)操作。这份练习会保存，正常退出后再按[清理说明](#cleanup)处理。临时演示已经有数据，不能再做首次导入。
+- **正式使用**时，在自己的正式目录运行正式模式。第一次按窗口提示输入两遍管理员密码，输入时屏幕可能不显示字符。账号是 `admin`。密码长度 8 至 128 位，不能使用 `admin123`。以后使用原密码登录。
+- **关闭和重开**时，保留启动窗口直到用完。在窗口里按 `Ctrl+C` 停止服务。下次重复第 3 步即可。电脑上同一时间只运行一个使用该数据目录的实例。更新或删除项目目录前，先[备份整个 `data` 文件夹](#backup)。
+
+安装遇到问题时，先看[常见问题](#help)。已完成本机启动可以直接跳到[导入步骤](#practice)或[使用画板](#board)，下面的 Docker 步骤可以跳过。
+
+<a id="install"></a>
+## 另一种方式，用 Docker 启动
+
+选择这种方式时，只在运行服务的电脑上安装 Docker。它会按项目里的配置把前端、后端和依赖准备好，不需要另外安装 Python、Node.js 或数据库。已经按[本机启动步骤](#local)运行的用户可以跳过本节。
 
 ### 1. 下载软件和项目
 
@@ -335,7 +397,10 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 
 | 现象 | 先检查什么 |
 | --- | --- |
-| 找不到 `docker` 或连不上引擎 | 打开 Docker Desktop，等它启动，再重新打开命令窗口。检查 `docker version` 是否有 Server。 |
+| 本机提示缺少依赖或找不到启动脚本 | 确认当前目录里有 `launch.py`，在该目录执行[本机准备步骤](#local)。如果整个项目换过位置，请在新位置重新准备环境。 |
+| 本机提示「前端尚未构建」 | 检查构建命令是否成功结束。确认 `frontend/dist/index.html` 存在，再重新启动。 |
+| 本机提示端口已被占用 | 先看是否有另一个启动窗口或 Docker 服务在运行。同一套数据只启动一次。 |
+| 找不到 `docker` 或连不上引擎 | 只有选择 Docker 方式才需要运行它。打开 Docker Desktop，等它启动，再重新打开命令窗口。检查 `docker version` 是否有 Server。 |
 | 提示找不到配置文件或密码 | 确认当前文件夹有 `docker-compose.yml`，`.env` 与它同级，文件名没有多出 `.txt`，并填好了 `ADMIN_PASSWORD`。 |
 | 浏览器打不开 | 运行 `docker compose ps` 和 `docker compose logs --tail=80`。核对端口，端口被占用时改 `QIWULAB_PORT`，重新运行 `docker compose up -d`，网址也要跟着改。分享日志前遮住账号、路径和任何凭据。 |
 | 只有导出，没有上传按钮 | 切换到管理员账号。负责人和只读用户不能执行首次导入。 |
@@ -347,13 +412,19 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 <a id="backup"></a>
 ## 备份和升级
 
+- 本机正式模式先在启动窗口按 `Ctrl+C`，等进程完全退出。把和 `launch.py` 同级的整个 `data` 复制到安全的独立位置，完成后按[本机启动步骤](#local)重新运行正式版。临时演示的修改不会进入这个目录。
 - Docker 默认把当前目录的 `data` 挂到容器的 `/app/data`。完整备份前，通知其他人暂停录入，运行 `docker compose stop`。确认服务完全停止，复制整个 `data` 到安全的独立位置，再运行 `docker compose start`。
 - 保留 `mouse-manager.db`、`accounts.db`、隐藏的 `.secret_key`、可能存在的 SQLite 附属文件和整个 `鼠尾鉴定` 文件夹，包括原图、切片、来源索引与总图。单独安全保管 `.env` 和对应版本。Excel 导出只用于查看，网页业务库备份不包含登录库、密钥和图片。
 - 升级前保留旧版本和同一时间点的目录副本。新版本在独立目录用副本验证，核对账号、条数、旧批次和原图。不要同时运行两个服务读写同一份数据。旧批次和旧草稿保留查阅，旧草稿不会自动转换成新画板。
 - [维护、源码构建和测试](docs/guide.zh-CN.md#development) · [版本与署名](NOTICE.md) · [许可证全文](LICENSE)
 
-## 来源与许可
+<a id="credits"></a>
+## 项目署名与许可
 
-本项目由 [QIWU425](https://github.com/QIWU425/LazyMice-Manager) 独立维护，在 [Achuan-2/labmice-manager](https://github.com/Achuan-2/labmice-manager) 基础上改进了标准建档、笼架与窝次管理、批量操作、鉴定画板和来源追溯。原项目及第三方代码的权利归各自作者所有。版本变化见 [NOTICE.md](NOTICE.md)。
+- **原项目** · [Achuan-2/labmice-manager](https://github.com/Achuan-2/labmice-manager) 及其贡献者
+- **项目维护者** · [QIWU425](https://github.com/QIWU425)
+- **AI 协作作者** · OpenAI Codex，参与代码实现、回归测试、中英文文档和使用示例的编写。
+
+LazyMice-Manager 是独立维护的衍生项目，改进了标准建档、笼架与窝次管理、批量操作、鉴定画板和来源追溯。原项目及第三方代码的权利归各自作者所有。版本变化见 [NOTICE.md](NOTICE.md)。
 
 本项目使用 [GNU Affero General Public License 第 3 版](https://www.gnu.org/licenses/agpl-3.0.html)。登录页提供许可证和本部署版本对应源码的下载入口。修改后通过网络提供服务时，请保留面向使用者的对应源码获取方式，并按照许可证要求提供实际运行版本的源码。
