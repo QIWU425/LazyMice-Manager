@@ -37,7 +37,7 @@ def initialize():
     # Optional private cache on the developer machine. Release builds rely
     # only on their own virtual environment and never read a sibling project.
     cached = WORK / 'python-libs'
-    if cached.is_dir() and sys.prefix == sys.base_prefix:
+    if sys.prefix == sys.base_prefix and not (ROOT / 'runtime').exists() and cached.is_dir():
         local_directory(cached)
         sys.path.insert(1, str(cached))
     try:
@@ -52,7 +52,7 @@ def initialize():
     return uvicorn
 
 
-def run(demo, port):
+def run(demo, port, open_browser=False):
     uvicorn = initialize()
     for name in ('SECRET_KEY', 'ADMIN_PASSWORD', 'DATA_DIR', 'QIWULAB_PROCESSING_BACKUP_DIR', 'CORS_ORIGINS'):
         os.environ.pop(name, None)
@@ -66,8 +66,11 @@ def run(demo, port):
         os.environ['ADMIN_PASSWORD'] = passwords['admin']
     else:
         path = local_directory(ROOT / 'data')
-        if not (path / 'accounts.db').exists() and not sys.stdin.isatty():
-            raise SystemExit('首次正式启动请在本机终端中设置管理员密码。')
+        if not (path / 'accounts.db').exists():
+            if not sys.stdin.isatty():
+                raise SystemExit('首次正式启动请在本机终端中设置管理员密码。')
+            print('首次使用正式版，登录账号是 admin。请设置自己的密码，不能用 admin123。')
+            print('输入时不会显示字符。输完按回车，再输入一次并回车，等待启动完成。', flush=True)
     os.environ.update(DATA_DIR=str(path), PORT=str(port), QIWULAB_EPHEMERAL='1' if demo else '0')
     url = f'http://127.0.0.1:{port}'
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
@@ -95,7 +98,14 @@ def run(demo, port):
                 for username, password in passwords.items():
                     print(f'  {username:<12} {password}')
                 passwords.clear()
+            else:
+                print(f'管理员账号  admin    数据目录  {path}')
             print('请保留此窗口，按 Ctrl+C 正常停止。', flush=True)
+            if open_browser and os.name == 'nt' and os.getenv('LAZYMICE_NO_BROWSER') != '1':
+                try:
+                    os.startfile(url)
+                except OSError:
+                    print('未能启动默认浏览器，请手动打开上方网址。', flush=True)
 
         threading.Thread(target=ready, daemon=True).start()
         try:
@@ -115,5 +125,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=['demo', 'live'])
     parser.add_argument('--port', type=int)
+    parser.add_argument('--open-browser', action='store_true',
+                        help='Windows 启动成功后用默认浏览器打开本机登录页')
     args = parser.parse_args()
-    run(args.mode == 'demo', args.port or (18761 if args.mode == 'demo' else 18762))
+    run(args.mode == 'demo', args.port or (18761 if args.mode == 'demo' else 18762),
+        open_browser=args.open_browser)

@@ -1,25 +1,29 @@
 # LazyMice-Manager
 
-**简体中文** · [English](README.en.md) · [下载项目 ZIP](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip) · [空白 Excel 模板](templates/QiWuLab-Mice-Template.xlsx) · [4 只小鼠练习表](templates/LazyMice-Manager-Starter.xlsx)
+**[Windows x64 免安装版 · 查看发布页](https://github.com/QIWU425/LazyMice-Manager/releases)**　·　[第一次怎么开](#portable)　·　[校验文件](https://github.com/QIWU425/LazyMice-Manager/releases)　·　[English](README.en.md)
+
+Windows 10 / 11 的 64 位电脑上，右键 ZIP 选「全部解压缩」，再双击 **`启动演示.cmd`** 先看看，或双击 **`启动正式版.cmd`** 保存自己的数据。无需安装 Docker、Python 或 Node.js。
 
 想找一只小鼠时，输耳标就能看它在哪个笼、谁负责、上次鉴定结果是什么。拿到胶图后，在列表里勾选小鼠，把图贴到画板上，按泳道记录结果。归档后可以从档案回到当时的切片和原图，不用在 Excel 和 PPT 之间来回抄。
 
-LazyMice-Manager 2.1.0 是一套可以部署在自己电脑或实验室服务器上的小鼠管理系统，界面使用中文。它基于 **[Achuan-2 的 labmice-manager](https://github.com/Achuan-2/labmice-manager)** 继续开发，沿用 [GNU AGPL 3.0](LICENSE)。感谢原作者和贡献者。
+LazyMice-Manager 2.1.0 基于 **[Achuan-2 的 labmice-manager](https://github.com/Achuan-2/labmice-manager)** 继续开发，沿用 [GNU AGPL 3.0](LICENSE)。感谢原作者和贡献者。
 
-**本机可以不用 Docker。** 下载 ZIP 后先按 [Windows 或 Mac 本机启动步骤](#local)准备一次。也可以选择 [Docker 部署](#install)。[项目署名](#credits)
+<a id="contents"></a>
+**目录**　·　[空白 Excel 模板](templates/QiWuLab-Mice-Template.xlsx)　·　[4 只小鼠练习表](templates/LazyMice-Manager-Starter.xlsx)　·　[完整手册](docs/guide.zh-CN.md)
+
+| 你想做什么 | 点这里跳转 |
+| --- | --- |
+| 先了解功能 | [日常功能](#features) · [胶图判读与归档](#board) |
+| 在 Windows 上直接用 | [免安装版](#portable) · [解压、启动和登录](#portable-start) · [退出、备份和换版本](#portable-data) |
+| 在 Mac 或 Windows 上用源码 | [本机运行](#local) · [下载源码](#local-download) · [准备环境](#local-setup) · [启动](#local-start) |
+| 用 Docker 或手机访问 | [Docker 部署](#install) · [下载](#docker-get) · [打开终端](#docker-shell) · [设密码](#docker-password) · [启动](#docker-start) · [iPhone / iPad](#mobile) |
+| 练习建档，清掉演示 | [试导入 4 只](#practice) · [删除演示数据](#cleanup) · [分开练习和正式库](#separate) · [误导入演示](#reset-demo) |
+| 导入自己的 Excel | [能自动认出什么](#recognition) · [标准模板](#excel) · [准备副本](#excel-copy) · [逐张填写](#excel-fill) · [导入核对](#verify) |
+| 维护和开发 | [常见问题](#help) · [备份和升级](#backup) · [重建便携版](#portable-build) · [项目署名与许可](#credits) |
 
 ![小鼠列表勾选了两个品系的六只小鼠，下方可直接进入鼠尾鉴定或批量设置状态](docs/images/mice.png)
 
 *截图使用虚构档案和模拟胶图。上图选中 6 只小鼠，底部的绿色「鼠尾鉴定」可以直接打开画板。*
-
-| 你现在想做什么 | 从这里开始 |
-| --- | --- |
-| 先看看能解决什么问题 | [日常功能](#features) · [从胶图到归档](#board) |
-| 电脑上还没有系统 | [本机运行，无需 Docker](#local) · [Docker 部署](#install) · [iPhone 和 iPad 访问](#mobile) |
-| 拿几条假数据试一遍 | [第一次导入，带截图](#practice) |
-| 试完想删掉演示数据 | [清掉演示数据，换成空库](#cleanup) |
-| 已经有自己的 Excel | [先判断能否直接读](#recognition) · [逐张填写标准模板](#excel) · [导入后怎么检查](#verify) |
-| 报错、备份或升级 | [常见问题](#help) · [保护数据和胶图](#backup) · [完整操作与开发说明](docs/guide.zh-CN.md) |
 
 > **第一次建议用单独的练习文件夹。** 标准模板只能导入一次，目标必须是空库。本机正式模式和 Docker 中的「一键导入演示」都会写入持久保存的数据。准备正式建档时，请用另一个全新目录和空白模板。已有生产数据的用户请先看[备份说明](#backup)。
 
@@ -42,18 +46,51 @@ LazyMice-Manager 2.1.0 是一套可以部署在自己电脑或实验室服务器
 
 *演示库有 12 个笼位。这张图的饲养区有 11 个，另外 1 个在观察区。*
 
+<a id="portable"></a>
+## Windows 免安装便携版
+
+适用于 Windows 10 / 11 x64 单机使用，界面为中文。浏览器、程序和资料都在这台电脑上。Mac 请用[源码启动](#local)或 [Docker](#install)。
+
+<a id="portable-start"></a>
+### 解压、启动和登录
+
+1. 点顶部的 [Windows 免安装版 ZIP](https://github.com/QIWU425/LazyMice-Manager/releases)，保留文件名 `LazyMice-Manager-2.1.0-Windows-x64.zip`。GitHub 绿色 **Code → Download ZIP** 和发布页的 **Source code** 是给开发者用的源码包，需要另做准备。
+2. 在「下载」里找到 ZIP，右键选「全部解压缩」。选一个自己能写入的本地文件夹，路径尽量短，避开网盘和共享盘。打开解压后的目录，确认能同时看到 `START-HERE.txt`、`runtime`、`templates` 和两个启动器。请保留整套文件，别在压缩包里直接双击。
+3. 按用途选一个入口。Windows 隐藏扩展名时，文件名末尾的 `.cmd` 可能看不见。
+
+| 想做什么 | 双击哪个文件 | 用什么登录 |
+| --- | --- | --- |
+| 体验 36 只虚构小鼠 | **`启动演示.cmd`** | 账号 `admin`，密码看启动窗口中 `admin` 右边的临时密码。每次重开都会变化。 |
+| 从空库开始建档 | **`启动正式版.cmd`** | 第一次为 `admin` 设置 8 到 128 位密码，不能用 `admin123`。输入时看不到字符，输完按回车，再输入一次并回车。以后用原密码。 |
+
+程序准备好后会打开默认浏览器。没有自动打开时，保持启动窗口运行，手动点 [演示版 18761](http://127.0.0.1:18761) 或 [正式版 18762](http://127.0.0.1:18762)。输入账号和密码，点「登录」。这两个地址仅限本机访问。
+
+**想练习导入 Excel？** 演示版已经有数据。另解压一份，双击那份的 `启动正式版.cmd` 获得空库，再按[练习步骤](#practice)操作。同一端口一次只能运行一份。正式版中点「一键导入演示」会保存演示记录，处理方法见[清理说明](#cleanup)。
+
+<a id="portable-data"></a>
+### 退出、备份和换版本
+
+- 工作时保留启动窗口。关掉浏览器后服务仍在运行。用完在启动窗口按 `Ctrl+C`。如果出现「终止批处理操作」或 `Terminate batch job (Y/N)?`，输入 `Y` 并回车。临时演示会清理本次修改。下次使用双击原来的启动器即可。
+- 正式库位于启动器旁的 **`data`** 文件夹。它包含小鼠档案、账号、登录密钥和整套鉴定胶图。请勿把用过的目录当作安装包发给别人。分享时发顶部的下载链接。
+- 升级时先停掉旧版，完整备份 `data`，把新版解压到新位置。确认版本兼容后，在首次启动新版前把备份的副本放到新启动器旁，目录名为 `data`。检查账号、鼠数和历史胶图后再继续录入。保留原目录和备份。详见[备份和升级](#backup)。
+- 想核对下载文件时，在 ZIP 所在目录的地址栏输入 `powershell`，回车后运行 `Get-FileHash .\LazyMice-Manager-2.1.0-Windows-x64.zip -Algorithm SHA256`，对照[校验文件](https://github.com/QIWU425/LazyMice-Manager/releases)的 64 位十六进制值。大小写不影响结果。若不同，请停止使用该文件，从[发布页](https://github.com/QIWU425/LazyMice-Manager/releases)重新下载。
+
+[返回目录](#contents)
+
 <a id="local"></a>
-## 不用 Docker，在 Windows 或 Mac 上运行
+## 从源码在 Windows 或 Mac 上运行
 
-**下载 ZIP 后要先做一次准备。** 源码包里有启动脚本，依赖和网页需要在本机生成。准备完成后，Windows 双击启动，Mac 在终端运行一行命令。若实验室已经提供网址和账号，直接用浏览器登录即可。
+**这里仅适用于源码包。** 已下载 [Windows 免安装版](#portable)的用户请跳过本节。 源码包里有启动脚本，依赖和网页需要在本机生成。准备完成后，Windows 双击启动，Mac 在终端运行一行命令。若实验室已经提供网址和账号，直接用浏览器登录即可。
 
+<a id="local-download"></a>
 ### 1. 下载、解压、打开命令窗口
 
-1. [下载项目 ZIP](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip)。Windows 右键「全部解压缩」，Mac 双击解压。打开解压后的文件夹，直到能同时看见 `launch.py`、`backend`、`frontend` 和 `scripts`。
+1. [下载项目源码 ZIP](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip)。Windows 右键「全部解压缩」，Mac 双击解压。打开解压后的文件夹，直到能同时看见 `launch.py`、`backend`、`frontend` 和 `scripts`。
 2. 先选好长期保存项目的位置，再做下面的准备。正式数据会保存在该目录的 `data` 文件夹里。使用本机可写目录，避开云盘同步盘。若想先练习 Excel 导入，把练习版和正式版分别解压到两个独立目录，各自完成一次准备。
 3. 安装 **Python 3.13、uv 和 Node.js 22.16 或兼容的更新版 22.x（含 npm）**。Python 运行后台服务，uv 准备项目的 Python 环境，Node.js 和 npm 用来构建网页。安装完成后重新打开命令窗口。
 4. **Windows** 在含 `launch.py` 的文件夹中，点文件资源管理器顶部地址栏，输入 `powershell` 并回车。**Mac** 按 `⌘ + 空格`，搜索「终端」并打开，输入 `cd` 再加一个空格，把含 `launch.py` 的文件夹从 Finder 拖进终端，按回车。
 
+<a id="local-setup"></a>
 ### 2. 每个新解压的文件夹只需准备一次
 
 只执行适合自己电脑的那一组。**一行一行执行，等上一行结束再继续。** 首次下载依赖需要联网。前三行应显示工具版本，若提示找不到命令，先检查对应工具是否装好并重新打开终端。
@@ -88,6 +125,7 @@ cd ..
 
 完成后应能找到 `frontend/dist/index.html`。请按下一步启动服务，**不要双击 HTML 文件**。本机启动器不需要 Docker 的 `.env` 文件。
 
+<a id="local-start"></a>
 ### 3. 选一种启动方式
 
 | 你想做什么 | Windows 双击 | Mac 在含 `launch.py` 的目录运行 | 浏览器访问 |
@@ -102,19 +140,23 @@ cd ..
 
 安装遇到问题时，先看[常见问题](#help)。已完成本机启动可以直接跳到[导入步骤](#practice)或[使用画板](#board)，下面的 Docker 步骤可以跳过。
 
+[返回目录](#contents)
+
 <a id="install"></a>
 ## 另一种方式，用 Docker 启动
 
 选择这种方式时，只在运行服务的电脑上安装 Docker。它会按项目里的配置把前端、后端和依赖准备好，不需要另外安装 Python、Node.js 或数据库。已经按[本机启动步骤](#local)运行的用户可以跳过本节。
 
+<a id="docker-get"></a>
 ### 1. 下载软件和项目
 
 1. **Windows 电脑**打开 [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/)，按官方说明安装。安装器提示时启用 WSL 2，按提示重启。打开 Docker Desktop，等引擎启动完成，使用 Linux 容器。如果单位电脑不允许安装，请联系管理员。
 2. **苹果电脑 Mac 使用 macOS**。点左上角苹果菜单 →「关于本机」。看到 Apple M 系列芯片就下载 Apple silicon 版，看到 Intel 就选 Intel 版。按 [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/) 的说明把 Docker 拖进「应用程序」，打开它，等引擎启动。
-3. [下载 LazyMice-Manager ZIP](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip)。也可以点仓库绿色 **Code → Download ZIP**。Windows 右键「全部解压缩」，Mac 双击解压。不要直接在压缩包里操作。
+3. [下载 LazyMice-Manager 源码 ZIP](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip)。也可以点仓库绿色 **Code → Download ZIP**。Windows 右键「全部解压缩」，Mac 双击解压。不要直接在压缩包里操作。
 4. 打开解压出来的文件夹，直到能同时看到 `docker-compose.yml`、`Dockerfile`、`backend`、`frontend` 和 `templates`。把**这一层**文件夹取名为 `lazymice-practice`，放在本机独立目录。避开云盘同步目录和共享盘。先别往里放旧项目的 `data`。
 5. 如果准备直接正式使用，请另行解压到 `lazymice-live`，只用自己的空白模板。下面的练习、演示和清理步骤全部跳过。
 
+<a id="docker-shell"></a>
 ### 2. 在这个文件夹打开命令窗口
 
 **Windows** 用文件资源管理器打开刚才那一层，点顶部地址栏，输入 `powershell`，按回车。把下面三行逐行复制到打开的窗口中，每行按一次回车。
@@ -135,6 +177,7 @@ docker compose version
 
 第一行应该能找到配置文件。第二行应该能看到 Client 和 Server，第三行应该显示 Compose 版本。如果提示找不到文件，回到第 1 步检查是否还隔了一层文件夹。如果只有 Client，先打开 Docker Desktop。它已包含 [Docker Compose](https://docs.docker.com/compose/install/)。
 
+<a id="docker-password"></a>
 ### 3. 设置第一次登录的密码
 
 在刚才的窗口里执行对应的两行。已有 `.env` 时直接打开，保留原配置。`.env` 是本机配置文件，文件名前面有一个点。
@@ -163,6 +206,7 @@ nano .env
 
 Windows 按 `Ctrl+S` 保存并关闭记事本，文件名要是 `.env`，不要多出 `.txt`。Mac 在 nano 中按 `Control+O`、回车，再按 `Control+X`。Mac 看不到点开头的文件时，可在 Finder 按 `⌘+Shift+.`。
 
+<a id="docker-start"></a>
 ### 4. 启动和登录
 
 回到同一个命令窗口。第一次会联网下载构建所需的镜像和依赖。等第一条命令结束后再运行第二条。
@@ -196,6 +240,8 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 </details>
 
 
+[返回目录](#contents)
+
 <a id="practice"></a>
 ## 第一次导入，先用 4 只小鼠走一遍
 
@@ -226,15 +272,17 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 | 只下载了 Excel，没点「开始解析并导入」 | 关闭表格，删除自己下载的副本即可。服务器没有写入这些记录。 |
 | 双击「启动演示.cmd」或运行 `launch.py demo` | 在启动窗口按 `Ctrl+C`，等进程正常退出。临时库会清理，下次启动会重新生成演示。要建立自己的空库，请用正式模式。强制关机可能在 `work` 下留下临时目录。 |
 | Docker 中上传过练习表、演示表或点了「一键导入演示」 | 数据在当前项目的 `data` 目录。关闭浏览器、重启或移除容器都不能清空它。按下面步骤处理。 |
-| 在本地 `launch.py live` 里只导入过演示 | 同样保存在 `data`。用 `Ctrl+C` 完全停服，按下面办法给目录改名，再用正式启动器启动，按提示设置新密码。 |
+| 在 `启动正式版.cmd` 或 `launch.py live` 里只导入过练习或演示 | 在启动窗口按 `Ctrl+C`。等服务停稳，把整个 `data` 改成未用过的名称，如 `data-practice-backup`。重新启动正式版，设置新密码，登录核对小鼠数为 0。保留备份，确认只含可丢弃的练习记录后再处理。跳过下面的 Docker 命令。 |
 
-### 最省心的做法，练习和正式使用分两个文件夹
+<a id="separate"></a>
+### Docker 练习和正式使用分两个文件夹
 
 1. 在 `lazymice-practice` 打开命令窗口，运行 `docker compose ps`，看端口是否是你的练习端口。确认后执行 `docker compose down`。它会停止并移除这个项目的容器，主机上的[挂载目录](https://docs.docker.com/engine/storage/bind-mounts/)仍在。[Compose down 说明](https://docs.docker.com/reference/cli/docker/compose/down/)
 2. 把原始 ZIP **重新解压**到 `lazymice-live`。不要复制运行过的文件夹。按照上面的安装步骤重新设置 `.env`，用 `18762` 和新的密码启动。
 3. 登录正式库，核对小鼠列表为 0，没有练习品系和演示负责人。确认练习目录只含可以丢弃的虚构数据后，Windows 在资源管理器中把 **`lazymice-practice`** 移到回收站，Mac 在 Finder 里把它移到废纸篓。注意看清名字，保留 `lazymice-live`。暂时不要清空回收站。
 
-### 误把演示导进了准备正式使用的目录，但还没录入任何真实数据
+<a id="reset-demo"></a>
+### Docker 正式目录误导入演示，尚未录入真实数据
 
 以下步骤只适合本仓库默认的 `./data:/app/data`。用 NAS、自定义挂载或共享服务时，请让维护该服务的人核对实际挂载目录。
 
@@ -245,6 +293,8 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 5. 如果发现改错了目录，立即停服。把新 `data` 另行改名保留，把旧目录恢复为 `data`，再启动。切勿把两套目录内的文件混在一起。
 
 **不要逐只删演示鼠来腾空库。** 成员、耳标盒、基因配置和首次建档标记还可能存在，标准模板仍会拒绝导入。已经混合录入时，先保留整个现状和导入前备份，单独核对新增记录及图片后再决定如何恢复。
+
+[返回目录](#contents)
 
 <a id="recognition"></a>
 ## 自己的 Excel，能自动认出多少
@@ -283,6 +333,7 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 <a id="excel"></a>
 ## 把自己的表整理成标准模板
 
+<a id="excel-copy"></a>
 ### 第一步，保留原表，准备一份干净副本
 
 1. 先把原来的 Excel 原样备份。下载[空白模板](templates/QiWuLab-Mice-Template.xlsx)，或用管理员账号点「数据导入导出 → 下载空白模板」。把它另存为 `首次建档.xlsx`。把[练习表](templates/LazyMice-Manager-Starter.xlsx)放旁边作对照，正式文件里不要留练习行。
@@ -292,6 +343,7 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 5. **按列搬数据。** 先把账号、耳标、笼号等列设为「文本」，保住前导零。Windows 用 `Ctrl+C` 复制，Mac 用 `⌘C`。选中目标列第一个数据格，在「开始 → 粘贴」菜单选「值」或「选择性粘贴 → 数值」。不要复制整个工作表、原表头、公式、图片或链接。粘完逐行核对，不能把一列单独排序。
 6. 日期统一用 `2026-04-05` 这样的年-月-日格式，不能是未来日期。带时间的记录先去掉时分秒。文件保存为无密码的 `.xlsx`，不含宏、外部链接、公式、错误值或布尔值。每本不超过 8 MB，解压后不超过 40 MB，每张数据表最多 10,000 行，成员最多 100 位。
 
+<a id="excel-fill"></a>
 ### 第二步，按顺序填写
 
 下面用练习表里的 `QA003` 说明各表怎么连起来。先建 `lin` 这个人，指定这个账号负责品系 `S01`。再把 `C02` 这个笼归到 `S01`，最后把 `QA003` 放进 `C02`。系统沿着笼号就能找到它的品系和两个检测项。
@@ -371,6 +423,8 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 3. 在「小鼠列表」抽查首行、中间行、末行，核对完整耳标、性别、出生日期、亲本、领取人和结果顺序。到「笼位管理」点进对应房间和笼。在「Litter 窝次」另核未编号数量。
 4. 在「管理员设置」给新建负责人逐一设置密码。让负责人登录核对自己能看到的品系。保留导入原件，完成一次整目录备份。已经建档后，日常新增、换笼和补结果请在应用里操作。
 
+[返回目录](#contents)
+
 <a id="board"></a>
 ## 从一张胶图到可回查的结果
 
@@ -392,13 +446,16 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 
 [看完整画板操作、快捷键、保存位置和旧批次说明](docs/guide.zh-CN.md#board)
 
+[返回目录](#contents)
+
 <a id="help"></a>
 ## 遇到问题先看这里
 
 | 现象 | 先检查什么 |
 | --- | --- |
-| 本机提示缺少依赖或找不到启动脚本 | 确认当前目录里有 `launch.py`，在该目录执行[本机准备步骤](#local)。如果整个项目换过位置，请在新位置重新准备环境。 |
-| 本机提示「前端尚未构建」 | 检查构建命令是否成功结束。确认 `frontend/dist/index.html` 存在，再重新启动。 |
+| 便携版找不到启动器或提示缺少 runtime | 核对文件名里有 Windows-x64，重新全部解压到新目录，再按[首次启动](#portable-start)操作。 |
+| 源码启动提示缺少依赖或找不到启动脚本 | 确认当前目录里有 `launch.py`，在该目录执行[本机准备步骤](#local)。如果整个项目换过位置，请在新位置重新准备环境。 |
+| 源码启动提示「前端尚未构建」 | 检查构建命令是否成功结束。确认 `frontend/dist/index.html` 存在，再重新启动。 |
 | 本机提示端口已被占用 | 先看是否有另一个启动窗口或 Docker 服务在运行。同一套数据只启动一次。 |
 | 找不到 `docker` 或连不上引擎 | 只有选择 Docker 方式才需要运行它。打开 Docker Desktop，等它启动，再重新打开命令窗口。检查 `docker version` 是否有 Server。 |
 | 提示找不到配置文件或密码 | 确认当前文件夹有 `docker-compose.yml`，`.env` 与它同级，文件名没有多出 `.txt`，并填好了 `ADMIN_PASSWORD`。 |
@@ -412,11 +469,29 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 <a id="backup"></a>
 ## 备份和升级
 
-- 本机正式模式先在启动窗口按 `Ctrl+C`，等进程完全退出。把和 `launch.py` 同级的整个 `data` 复制到安全的独立位置，完成后按[本机启动步骤](#local)重新运行正式版。临时演示的修改不会进入这个目录。
+- 本机正式模式先在启动窗口按 `Ctrl+C`，等进程完全退出。把和 `launch.py` 同级的整个 `data` 复制到安全的独立位置，完成后重新运行[便携版](#portable)或[源码版](#local)的正式入口。临时演示的修改不会进入这个目录。
 - Docker 默认把当前目录的 `data` 挂到容器的 `/app/data`。完整备份前，通知其他人暂停录入，运行 `docker compose stop`。确认服务完全停止，复制整个 `data` 到安全的独立位置，再运行 `docker compose start`。
 - 保留 `mouse-manager.db`、`accounts.db`、隐藏的 `.secret_key`、可能存在的 SQLite 附属文件和整个 `鼠尾鉴定` 文件夹，包括原图、切片、来源索引与总图。单独安全保管 `.env` 和对应版本。Excel 导出只用于查看，网页业务库备份不包含登录库、密钥和图片。
 - 升级前保留旧版本和同一时间点的目录副本。新版本在独立目录用副本验证，核对账号、条数、旧批次和原图。不要同时运行两个服务读写同一份数据。旧批次和旧草稿保留查阅，旧草稿不会自动转换成新画板。
 - [维护、源码构建和测试](docs/guide.zh-CN.md#development) · [版本与署名](NOTICE.md) · [许可证全文](LICENSE)
+
+<a id="portable-build"></a>
+### 从源码重建 Windows 便携版
+
+以下供开发者复现 2026 年 12 月 16 日的便携版构建。普通使用者直接下载页面顶部的便携包即可。在 Windows x64 准备 Python 3.13、Node.js 22.16.0 和一份全新解压的[项目源码](https://github.com/QIWU425/LazyMice-Manager/archive/refs/heads/main.zip)，在项目根目录运行下列命令。
+
+```powershell
+cd frontend
+npm ci --ignore-scripts --no-fund --no-audit --registry=https://registry.npmjs.org/ --replace-registry-host=always
+npm run build
+cd ..
+py -3.13 -I -S -B -X utf8 scripts/build_windows.py
+py -3.13 -I -S -B -X utf8 scripts/check_windows.py work/windows-release/LazyMice-Manager-2.1.0-Windows-x64.zip
+```
+
+打包脚本按固定的 SHA-256 核对 Python 嵌入版和[锁文件](backend/uv.lock)中的依赖，并加入许可证和本版本对应源码。ZIP 和校验文件生成在 `work/windows-release`。测试会在旁边另解压一份，核查登录、练习表导入、重启和演示清理。对外只分发 ZIP 和校验文件。
+
+[返回目录](#contents)
 
 <a id="credits"></a>
 ## 项目署名与许可
@@ -428,3 +503,5 @@ iPhone 使用 iOS，iPad 使用 iPadOS。手机和平板可以当浏览器使用
 LazyMice-Manager 是独立维护的衍生项目，改进了标准建档、笼架与窝次管理、批量操作、鉴定画板和来源追溯。原项目及第三方代码的权利归各自作者所有。版本变化见 [NOTICE.md](NOTICE.md)。
 
 本项目使用 [GNU Affero General Public License 第 3 版](https://www.gnu.org/licenses/agpl-3.0.html)。登录页提供许可证和本部署版本对应源码的下载入口。修改后通过网络提供服务时，请保留面向使用者的对应源码获取方式，并按照许可证要求提供实际运行版本的源码。
+
+[返回目录](#contents)

@@ -1,0 +1,56 @@
+name: Publish Windows x64 portable ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lazymice-windows-2-1-0
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    if: github.repository == 'QIWU425/LazyMice-Manager' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.16.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Build the locked frontend
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit --registry=https://registry.npmjs.org/ --replace-registry-host=always
+          if ($LASTEXITCODE) { throw 'npm ci failed' }
+          npm run build
+      - name: Verify runtime inputs and build offline distribution
+        run: python -I -S -B -X utf8 scripts/build_windows.py
+      - name: Test the extracted package in an isolated environment
+        run: python -I -S -B -X utf8 scripts/check_windows.py work/windows-release/LazyMice-Manager-2.1.0-Windows-x64.zip
+      - name: Create a new tag and release at the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: QIWU425/LazyMice-Manager
+        run: |
+          $tag = 'v2.1.0'
+          $head = gh api "repos/$env:GH_REPO/commits/main" --jq .sha
+          if ($LASTEXITCODE -or $head -cne $env:GITHUB_SHA) { throw 'main changed' }
+          $existing = gh api "repos/$env:GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref'
+          if ($LASTEXITCODE -or $existing -contains "refs/tags/$tag") { throw 'Tag check failed or tag already exists' }
+          $zip = 'work/windows-release/LazyMice-Manager-2.1.0-Windows-x64.zip'
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content -LiteralPath "$zip.sha256" -Raw).Split(' ')[0] -cne $hash) { throw 'ZIP changed' }
+          gh release create $tag $zip "$zip.sha256" --target $env:GITHUB_SHA --title 'LazyMice-Manager 2.1.0 · Windows x64 免安装版' --notes-file scripts/windows-release.md

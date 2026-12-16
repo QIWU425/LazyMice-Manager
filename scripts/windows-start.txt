@@ -1,0 +1,41 @@
+LazyMice-Manager 2.1.0  |  Windows x64 免安装版
+
+先将整个 ZIP 全部解压到有写入权限的本地文件夹。建议使用较短的路径，避免网盘同步目录。
+无需安装 Docker、Python、Node.js 或数据库。请保留解压出来的所有文件。
+
+想先看一看
+    双击「启动演示.cmd」。等浏览器打开，用启动窗口显示的 admin 和本次临时密码登录。
+    已有 36 只虚构小鼠。正常停止后清除演示修改，下次启动会重新生成。
+    手动访问  http://127.0.0.1:18761
+
+想录入自己的数据
+    双击「启动正式版.cmd」。第一次请为 admin 设置 8 到 128 位的密码，不能用 admin123。
+    输入时不会显示字符。按回车，再输入一次并回车。等浏览器打开后用 admin 和刚设的密码登录。
+    正式版从空库开始。以后运行同一个文件夹里的启动器即可继续使用。
+    手动访问  http://127.0.0.1:18762
+
+运行时请保留启动窗口。退出时回到启动窗口按 Ctrl+C，若询问是否终止批处理，输入 Y 并回车。
+正式版的数据在同级的 data 文件夹，包括账号、档案、原图、切片和密钥。
+备份时先停止服务，再完整复制 data 到安全位置。移动或升级前先备份。请勿覆盖原目录。
+如要练习 Excel 导入，请另外解压一份，使用那份的正式版。正式库中的「一键导入演示」会持久保存。
+初次建档指南和模板说明见 README.md，模板在 templates 文件夹。
+
+LazyMice-Manager 2.1.0  |  Windows x64 portable edition
+
+Extract the entire archive to a writable local folder outside cloud sync.
+Keep all files together. No Docker, Python, Node.js or database installation is required.
+Double-click 启动演示.cmd for 36 fictional mice. Sign in as admin with the temporary password in the window.
+Double-click 启动正式版.cmd for permanent records. Set your own admin password twice on first launch.
+Type 8 to 128 characters and press Enter each time. Input is hidden. The browser opens when ready.
+Keep the window open. Press Ctrl+C there to stop. If prompted to end the batch job, press Y then Enter.
+Back up the entire data folder after shutdown.
+See README.en.md for setup, imports and backups. The interface is in Chinese.
+
+License and source
+    AGPL-3.0  |  LICENSE, NOTICE.md, source/QiWuLab-Mice-source.zip
+    https://github.com/QIWU425/LazyMice-Manager
+    Based on https://github.com/Achuan-2/labmice-manager
+    Python and bundled libraries retain their own licenses in runtime/LICENSE.txt,
+    runtime/Lib/site-packages/*.dist-info and runtime/notices.
+    Input hashes and upstream URLs are listed in runtime/inputs.sha256.
+    Frontend licenses are in frontend/dist/third-party-licenses.md.

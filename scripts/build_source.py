@@ -37,6 +37,8 @@ ROOT_FILES = {
     'backend/uv.lock', 'backend/.python-version', 'frontend/package.json',
     'frontend/package-lock.json', 'frontend/vite.config.js', 'frontend/index.html',
     'frontend/public/favicon.svg', 'scripts/build_source.py', 'scripts/check_demo.py',
+    'scripts/build_windows.py', 'scripts/check_windows.py', 'scripts/windows-start.txt',
+    '.github/workflows/windows-portable.yml', 'scripts/windows-release.md',
     MANIFEST, *BOOKS,
 }
 PATHS = re.compile(
