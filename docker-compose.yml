@@ -1,0 +1,18 @@
+services:
+  qiwulab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lazymice-manager:2.1.0
+    restart: unless-stopped
+    ports:
+      - "${QIWULAB_BIND:-127.0.0.1}:${QIWULAB_PORT:-18762}:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Set an initial admin password in .env}"
+      DATA_DIR: /app/data
+      TZ: Asia/Shanghai
+      PORT: "8000"
+    security_opt:
+      - no-new-privileges:true
