@@ -1,6 +1,6 @@
 # LazyMice-Manager
 
-**[Windows x64 免安装版 · 查看发布页](https://github.com/QIWU425/LazyMice-Manager/releases)**　·　[第一次怎么开](#portable)　·　[校验文件](https://github.com/QIWU425/LazyMice-Manager/releases)　·　[English](README.en.md)
+**[下载 Windows x64 免安装版 ZIP](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip)** · [第一次怎么开](#portable) · [校验文件](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip.sha256) · [English](README.en.md)
 
 Windows 10 / 11 的 64 位电脑上，右键 ZIP 选「全部解压缩」，再双击 **`启动演示.cmd`** 先看看，或双击 **`启动正式版.cmd`** 保存自己的数据。无需安装 Docker、Python 或 Node.js。
 
@@ -9,7 +9,7 @@ Windows 10 / 11 的 64 位电脑上，右键 ZIP 选「全部解压缩」，再�
 LazyMice-Manager 2.1.0 基于 **[Achuan-2 的 labmice-manager](https://github.com/Achuan-2/labmice-manager)** 继续开发，沿用 [GNU AGPL 3.0](LICENSE)。感谢原作者和贡献者。
 
 <a id="contents"></a>
-**目录**　·　[空白 Excel 模板](templates/QiWuLab-Mice-Template.xlsx)　·　[4 只小鼠练习表](templates/LazyMice-Manager-Starter.xlsx)　·　[完整手册](docs/guide.zh-CN.md)
+**目录** · [空白模板](templates/QiWuLab-Mice-Template.xlsx) · [练习表](templates/LazyMice-Manager-Starter.xlsx) · [完整手册](docs/guide.zh-CN.md)
 
 | 你想做什么 | 点这里跳转 |
 | --- | --- |
@@ -54,7 +54,7 @@ LazyMice-Manager 2.1.0 基于 **[Achuan-2 的 labmice-manager](https://github.co
 <a id="portable-start"></a>
 ### 解压、启动和登录
 
-1. 点顶部的 [Windows 免安装版 ZIP](https://github.com/QIWU425/LazyMice-Manager/releases)，保留文件名 `LazyMice-Manager-2.1.0-Windows-x64.zip`。GitHub 绿色 **Code → Download ZIP** 和发布页的 **Source code** 是给开发者用的源码包，需要另做准备。
+1. 点顶部的 [Windows 免安装版 ZIP](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip)，保留文件名 `LazyMice-Manager-2.1.0-Windows-x64.zip`。GitHub 绿色 **Code → Download ZIP** 和发布页的 **Source code** 是给开发者用的源码包，需要另做准备。
 2. 在「下载」里找到 ZIP，右键选「全部解压缩」。选一个自己能写入的本地文件夹，路径尽量短，避开网盘和共享盘。打开解压后的目录，确认能同时看到 `START-HERE.txt`、`runtime`、`templates` 和两个启动器。请保留整套文件，别在压缩包里直接双击。
 3. 按用途选一个入口。Windows 隐藏扩展名时，文件名末尾的 `.cmd` 可能看不见。
 
@@ -73,7 +73,7 @@ LazyMice-Manager 2.1.0 基于 **[Achuan-2 的 labmice-manager](https://github.co
 - 工作时保留启动窗口。关掉浏览器后服务仍在运行。用完在启动窗口按 `Ctrl+C`。如果出现「终止批处理操作」或 `Terminate batch job (Y/N)?`，输入 `Y` 并回车。临时演示会清理本次修改。下次使用双击原来的启动器即可。
 - 正式库位于启动器旁的 **`data`** 文件夹。它包含小鼠档案、账号、登录密钥和整套鉴定胶图。请勿把用过的目录当作安装包发给别人。分享时发顶部的下载链接。
 - 升级时先停掉旧版，完整备份 `data`，把新版解压到新位置。确认版本兼容后，在首次启动新版前把备份的副本放到新启动器旁，目录名为 `data`。检查账号、鼠数和历史胶图后再继续录入。保留原目录和备份。详见[备份和升级](#backup)。
-- 想核对下载文件时，在 ZIP 所在目录的地址栏输入 `powershell`，回车后运行 `Get-FileHash .\LazyMice-Manager-2.1.0-Windows-x64.zip -Algorithm SHA256`，对照[校验文件](https://github.com/QIWU425/LazyMice-Manager/releases)的 64 位十六进制值。大小写不影响结果。若不同，请停止使用该文件，从[发布页](https://github.com/QIWU425/LazyMice-Manager/releases)重新下载。
+- 想核对下载文件时，在 ZIP 所在目录的地址栏输入 `powershell`，回车后运行 `Get-FileHash .\LazyMice-Manager-2.1.0-Windows-x64.zip -Algorithm SHA256`，对照[校验文件](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip.sha256)的 64 位十六进制值。大小写不影响结果。若不同，请停止使用该文件，从[发布页](https://github.com/QIWU425/LazyMice-Manager/releases)重新下载。
 
 [返回目录](#contents)
 

@@ -1,6 +1,6 @@
 # LazyMice-Manager
 
-**[Windows x64 portable edition · Releases](https://github.com/QIWU425/LazyMice-Manager/releases)** · [First launch](#portable) · [SHA-256](https://github.com/QIWU425/LazyMice-Manager/releases) · [简体中文](README.md)
+**[Download the Windows x64 portable ZIP](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip)** · [First launch](#portable) · [SHA-256](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip.sha256) · [简体中文](README.md)
 
 On Windows 10 or 11 x64, right-click the ZIP, choose **Extract All**, then double-click **`启动演示.cmd`** to try the demo or **`启动正式版.cmd`** to keep your records. You can run it offline without installing Docker, Python or Node.js.
 
@@ -54,7 +54,7 @@ This is a local, single-computer build for Windows 10 and 11 x64. The interface 
 <a id="portable-start"></a>
 ### Extract, launch and sign in
 
-1. [Download the Windows ZIP](https://github.com/QIWU425/LazyMice-Manager/releases). Look for `LazyMice-Manager-2.1.0-Windows-x64.zip`. The green **Code → Download ZIP** and the **Source code** links on the release page are source archives that require setup.
+1. [Download the Windows ZIP](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip). Look for `LazyMice-Manager-2.1.0-Windows-x64.zip`. The green **Code → Download ZIP** and the **Source code** links on the release page are source archives that require setup.
 2. Right-click the ZIP in Downloads, select **Extract All** and choose a writable local folder with a short path, outside cloud sync or network drives. Open the extracted folder. You should see `START-HERE.txt`, `runtime`, `templates` and two launchers. Keep all files together.
 3. Choose an entry below. Windows may hide the `.cmd` extension.
 
@@ -73,7 +73,7 @@ The default browser opens when ready. If it stays closed, keep the launcher runn
 - Keep the console open. Closing the browser leaves the server running. Press `Ctrl+C` in the console to stop. If Windows asks `Terminate batch job (Y/N)?`, type `Y` and press Enter. Normal shutdown clears the temporary demo. Double-click the same launcher next time.
 - Your live **`data`** folder is beside the launchers. It holds records, accounts, the sign-in key and gel images. Share the download link only. A used folder contains private data.
 - To upgrade, stop the service, back up all of `data` and extract the new ZIP separately. Check compatibility. Before first launch, put a copy of the backed-up `data` folder beside the new launchers. Verify accounts, counts and archived images. Keep the original and backup. See [backups and upgrades](#backup).
-- To check a download, type `powershell` in the address bar of the folder containing the ZIP and press Enter. Run `Get-FileHash .\LazyMice-Manager-2.1.0-Windows-x64.zip -Algorithm SHA256`. Compare its 64 hexadecimal digits with the [checksum file](https://github.com/QIWU425/LazyMice-Manager/releases), ignoring case. If they differ, stop and download again from [Releases](https://github.com/QIWU425/LazyMice-Manager/releases).
+- To check a download, type `powershell` in the address bar of the folder containing the ZIP and press Enter. Run `Get-FileHash .\LazyMice-Manager-2.1.0-Windows-x64.zip -Algorithm SHA256`. Compare its 64 hexadecimal digits with the [checksum file](https://github.com/QIWU425/LazyMice-Manager/releases/download/v2.1.0/LazyMice-Manager-2.1.0-Windows-x64.zip.sha256), ignoring case. If they differ, stop and download again from [Releases](https://github.com/QIWU425/LazyMice-Manager/releases).
 
 [Back to contents](#contents)
 
